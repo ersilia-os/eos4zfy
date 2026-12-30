@@ -1,0 +1,28 @@
+{
+  "eos_id": "eos4zfy",
+  "slug": "maip-malaria",
+  "task": "Annotation",
+  "subtask": "Activity prediction",
+  "status": "confidential",
+  "caveat": "The training data belongs to several companies and organisations and was never shared, not even among them: only the models were combined. The validation sets in the paper did not train the model.",
+  "licence_note": "No data is stored, so no licence is recorded. The MIT licence covers the authors' code and weights, not the data.",
+  "label_origin": "measured",
+  "negatives": "measured",
+  "training_subset": "none",
+  "data_match": "none",
+  "endpoints": [
+    {
+      "name": "maip_score",
+      "status": "confidential",
+      "reason_code": "confidential",
+      "reason": "Eleven datasets of blood-stage screening against Plasmodium falciparum, from five partners. Each partner trained a naive Bayes model on its own data and shared only the model. The paper says that the compounds remain accessible only to their owners.",
+      "label_type": "binarised",
+      "label_rule": "1 = active, 0 = inactive in a blood-stage P. falciparum screen; each dataset has its own cut-off, for example inhibition of at least 50% at 1.25 or 12.5 uM (Novartis)",
+      "cut_chosen_by": "authors",
+      "dataset_url": "https://doi.org/10.1186/s13321-021-00487-2",
+      "evidence": "Paper of the method (doi 10.1186/s13321-021-00487-2): Training datasets, Table 1, Metamodel and Conclusions; second paper (doi 10.1021/acsmedchemlett.3c00369), which says that the libraries were combined without sharing structures. The shipped model has 893,855 features (model/checkpoints/params.json), the number the paper gives for the metamodel.",
+      "confidence": "high",
+      "note": "Table 1 lists 6,546,805 rows in the eleven datasets, 141,822 of them active: AZ, GSK, Novartis, St. Jude Vendor Library and seven from MMV and its partners. The largest are Novartis (2,700,975) and GSK (2,006,390). The metamodel adds up the weights of the eleven models. The MMV test set, the PubChem set and the St. Jude Screening Set were only used for validation."
+    }
+  ]
+}
